@@ -1,4 +1,4 @@
-import { ABOUT_TEXT, BOOKING_URL, BRAND, CONTACT, GALLERY_IMAGES, SERVICES } from "./content.js?v=20261211-56";
+import { ABOUT_TEXT, BOOKING_URL, BRAND, CONTACT, GALLERY_IMAGES, SERVICES } from "./content.js?v=20261213-57";
 
 /* ─── Feature flags ─────────────────────────────────── */
 const PREFERS_REDUCED_MOTION = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
