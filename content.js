@@ -5,7 +5,7 @@ export const BRAND = {
   city: "Kristianstad",
   rating: {
     value: 5.0,
-    count: 179,
+    count: 182,
   },
   tagline: "Premium barberarupplevelse med precision, stil och känsla.",
 };
