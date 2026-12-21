@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="sv" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,9 +27,9 @@
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(self), payment=(), usb=()" />
 
-    <title>Rodeluxe – Bästa Frisör & Barberare i Kristianstad | Herrklippning, Damklippning, Skägg</title>
+    <title>Rodeluxe – Frisör &amp; barberare i Kristianstad</title>
     <meta name="description" content="Rodeluxe – frisör & barberare Kristianstad. Herrklippning, damklippning, skägg, styling. Premium kvalitet, precision, exklusiv upplevelse. Boka tid idag!" />
-    <meta name="keywords" content="frisör Kristianstad, barberare Kristianstad, herrklippning, damklippning, ansiktsbehandling, Rodeluxe, hårklippning, salong, skägg, styling, herrfrisör, damfrisör, klippning, helsingborg, malmö, skåne" />
+    <meta name="keywords" content="frisör Kristianstad, barberare Kristianstad, herrklippning, damklippning, ansiktsbehandling, Rodeluxe, skägg, styling" />
     <meta name="author" content="Rodeluxe" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://rodeluxesalong.se/" />
@@ -44,7 +44,7 @@
     <meta property="og:title" content="Rodeluxe – Frisör & Barberare Kristianstad | Herrklippning, Damklippning, Skägg" />
     <meta property="og:description" content="Premiumfrisörsalong med fokus på kvalitet, precision och exklusiv upplevelse. Boka din tid idag." />
     <meta property="og:url" content="https://rodeluxesalong.se/" />
-    <meta property="og:image" content="https://cdn.bokadirekt.se/ucdn/ad6f70b9-c165-4a14-866a-92f641518924/" />
+    <meta property="og:image" content="https://rodeluxesalong.se/nojd-kund.webp" />
     <meta property="og:locale" content="sv_SE" />
     <meta property="og:site_name" content="Rodeluxe" />
     <meta property="business:contact_data:street_address" content="Götgatan 18" />
@@ -55,7 +55,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Rodeluxe – Premium Frisörsalong i Kristianstad" />
     <meta name="twitter:description" content="Premiumfrisörsalong med fokus på kvalitet och precision." />
-    <meta name="twitter:image" content="https://cdn.bokadirekt.se/ucdn/ad6f70b9-c165-4a14-866a-92f641518924/" />
+    <meta name="twitter:image" content="https://rodeluxesalong.se/nojd-kund.webp" />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -68,7 +68,7 @@
       "url": "https://rodeluxesalong.se/",
       "telephone": "+46729304898",
       "email": "ahmed.darkoushi99@gmail.com",
-      "image": "https://cdn.bokadirekt.se/ucdn/ad6f70b9-c165-4a14-866a-92f641518924/",
+      "image": "https://rodeluxesalong.se/nojd-kund.webp",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Götgatan 18",
@@ -165,7 +165,7 @@
       "@context": "https://schema.org",
       "@type": "Product",
       "name": "Rodeluxe Frisörsalong",
-      "image": "https://cdn.bokadirekt.se/ucdn/ad6f70b9-c165-4a14-866a-92f641518924/",
+      "image": "https://rodeluxesalong.se/nojd-kund.webp",
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "5.0",
@@ -420,11 +420,12 @@
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="apple-touch-icon" href="./favicon.svg" />
 
-    <link rel="stylesheet" href="./styles.css?v=20261026-1" />
+    <link rel="stylesheet" href="./styles.css?v=20261221-preview1" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Hoppa till huvudinnehåll</a>
     <!-- Custom Cursor -->
     <div class="cursor" id="cursor">
       <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -445,7 +446,7 @@
     <div class="cursor-trail" id="cursorTrail"></div>
     
     <!-- Preloader -->
-    <div class="preloader" id="preloader">
+    <div class="preloader" id="preloader" aria-hidden="true">
       <div class="preloader__content">
         <svg class="preloader__logo" viewBox="0 0 100 100" aria-hidden="true">
           <circle class="preloader__circle" cx="50" cy="50" r="45" fill="none" stroke="#c9a96e" stroke-width="2"/>
@@ -471,7 +472,7 @@
           </div>
 
           <div class="header__right">
-            <button class="theme-toggle" id="themeToggle" aria-label="Byt färgtem">
+            <button class="theme-toggle" id="themeToggle" aria-label="Byt färgtema" aria-pressed="true" title="Byt färgtema">
               <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
               <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
@@ -517,22 +518,23 @@
     </button>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildvisning">
-      <button class="lightbox__close" id="lightboxClose" aria-label="Stäng">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildvisning" hidden>
+      <button class="lightbox__close" id="lightboxClose" aria-label="Stäng bildvisning">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Föregående">
+      <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Föregående bild">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <div class="lightbox__img-wrap">
-        <img class="lightbox__img" id="lightboxImg" src="" alt="" />
+        <img class="lightbox__img" id="lightboxImg" alt="" decoding="async" />
+        <p class="lightbox__caption" id="lightboxCaption"></p>
       </div>
-      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Nästa">
+      <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Nästa bild">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
       <div class="lightbox__counter" id="lightboxCounter"></div>
     </div>
-    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__backdrop" id="lightboxBackdrop" hidden></div>
 
     <main id="main">
       <!-- HERO -->
@@ -569,7 +571,7 @@
           </div>
         </div>
         <div class="hero__scroll-hint" aria-hidden="true">
-          <span>Scrolla</span>
+          <span>Se mer</span>
           <div class="hero__scroll-line"></div>
         </div>
       </section>
@@ -590,12 +592,11 @@
                   <div class="bonus-card__decoration bonus-card__decoration--bottom"></div>
                 </div>
                 <div class="bonus-card__back">
-                  <h2 class="bonus-card__title">BONUS KORT</h2>
+                  <h2 class="bonus-card__title">BONUSKORT</h2>
                   <h3 class="bonus-card__subtitle">KLIPP DIG GRATIS!</h3>
                   <p class="bonus-card__description">
-                    Efter 8 antal besök vinner du en gratis klippning. Glöm inte att
-                    hämta med dig ditt Bonus Kort vid varje betald klippning för att
-                    stämpla rutorna.
+                    Efter åtta besök får du en gratis klippning. Ta med ditt bonuskort
+                    vid varje betald klippning så stämplar vi rutorna.
                   </p>
                   <div class="bonus-card__stamps">
                     <div class="stamp-box"></div>
@@ -643,12 +644,12 @@
         <div class="container">
           <div class="stats-grid">
             <div class="stat-card glass reveal">
-              <div class="stat-card__number" data-count="10">0</div>
+              <div class="stat-card__number" data-count="10">10</div>
               <div class="stat-card__suffix">+</div>
               <div class="stat-card__label">Tjänster</div>
             </div>
             <div class="stat-card glass reveal">
-              <div class="stat-card__number" data-count="7">0</div>
+              <div class="stat-card__number" data-count="7">7</div>
               <div class="stat-card__label">Dagar i veckan</div>
             </div>
           </div>
@@ -891,6 +892,10 @@
                   <div class="kv__v"><a id="contactPhone" href="tel:+46729304898" rel="noopener">072-930 48 98</a></div>
                 </div>
                 <div class="kv__row">
+                  <div class="kv__k">E-post</div>
+                  <div class="kv__v"><a id="contactEmail" href="mailto:ahmed.darkoushi99@gmail.com">ahmed.darkoushi99@gmail.com</a></div>
+                </div>
+                <div class="kv__row">
                   <div class="kv__k">Instagram</div>
                   <div class="kv__v"><a id="contactInstagram" href="https://www.instagram.com/rodeluxe__/" target="_blank" rel="noopener noreferrer">@rodeluxe__</a></div>
                 </div>
@@ -908,17 +913,23 @@
 
             <div class="glass contact__qr reveal">
               <div class="contact__qr-content">
-                <img src="./crcode_rodeluxe.webp" alt="QR-kod för boka tid hos Rodeluxe frisör Kristianstad" class="contact__qr-img" width="200" height="200" />
+                <a href="https://www.bokadirekt.se/places/rodeluxe-130945" target="_blank" rel="noopener noreferrer" aria-label="Boka tid hos Rodeluxe via Bokadirekt"><img src="./crcode_rodeluxe.webp?v=20261221" alt="QR-kod som leder till bokning hos Rodeluxe i Kristianstad" class="contact__qr-img" width="200" height="200" loading="lazy" decoding="async" /></a>
                 <div class="contact__qr-text">
                   <h4>Skanna för att boka</h4>
                   <p>Snabb och enkel bokning direkt i mobilen</p>
-                  <a href="https://qrco.de/bgF4S6" class="contact__qr-link" target="_blank" rel="noopener noreferrer">Eller boka online via QR-kod →</a>
+                  <a href="https://www.bokadirekt.se/places/rodeluxe-130945" class="contact__qr-link" target="_blank" rel="noopener noreferrer">Boka online hos Bokadirekt</a>
+                  <a href="https://www.google.com/maps/place/Rodeluxe+hair+salong/@56.03367,14.166447,16z/" class="contact__qr-link" target="_blank" rel="noopener noreferrer">Se Rodeluxe på Google Maps</a>
                 </div>
               </div>
             </div>
 
             <div class="glass contact__map reveal">
-              <iframe class="map" id="mapEmbed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="map-placeholder" id="mapPlaceholder">
+                <p>Kartan laddas från Google Maps först när du väljer att visa den.</p>
+                <button class="btn btn--primary" type="button" id="loadMap">Visa karta</button>
+                <a class="contact__qr-link" href="https://www.google.com/maps/place/Rodeluxe+hair+salong/@56.03367,14.166447,16z/" target="_blank" rel="noopener noreferrer">Öppna i Google Maps</a>
+              </div>
+              <iframe class="map" id="mapEmbed" title="Karta till Rodeluxe, Götgatan 18 i Kristianstad" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
             </div>
           </div>
 
@@ -950,7 +961,7 @@
                   <select class="form-input form-select" id="formSubject" name="subject">
                     <option value="bokning">Bokning / Tid</option>
                     <option value="pris">Prisfråga</option>
-                    <option value="senior">Hemkörningsklippning för seniorer</option>
+                    <option value="senior">Hemklippning för seniorer</option>
                     <option value="annat">Annat</option>
                   </select>
                 </div>
@@ -968,26 +979,13 @@
         </div>
       </section>
 
-      <!-- SEO Hidden Content for Local Search -->
-      <div class="visually-hidden" aria-hidden="true">
-        <h2>Rodeluxe – Bästa frisör i Kristianstad</h2>
-        <p>Rodeluxe är en premium frisörsalong och barberare i centrala Kristianstad, beläget på Götgatan 18. Vi erbjuder herrklippning, damklippning, skäggvård, hårfärgning, keratin-behandling, hårpermanent, ansiktsbehandling och styling. Vår salong betjänar Kristianstad, Åhus, Hässleholm, Bromölla, Sölvesborg, Kävlinge, Malmö, Helsingborg, Lund och hela Skåne. Boka tid online via Bokadirekt eller ring 072-930 48 98. Öppet alla dagar i veckan med flexibla tider. Telefon: +46729304898. Premium frisör, barberare, hairstylist Kristianstad. Bästa salongen i Skåne med 95+ recensioner och 5.0 betyg på Google. Trendig, professionell och personlig service för både män och kvinnor.</p>
-        <address>
-          Rodeluxe Frisörsalong<br>
-          Götgatan 18<br>
-          290 31 Kristianstad<br>
-          Skåne, Sverige<br>
-          Tel: <a href="tel:+46729304898">+46 72 930 48 98</a><br>
-          Email: <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#104;&#109;&#101;&#100;&#46;&#100;&#97;&#114;&#107;&#111;&#117;&#115;&#104;&#105;&#57;&#57;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#97;&#104;&#109;&#101;&#100;&#46;&#100;&#97;&#114;&#107;&#111;&#117;&#115;&#104;&#105;&#57;&#57;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a>
-        </address>
-      </div>
-
       <footer class="footer">
         <div class="container">
+          <p class="footer__about">Rodeluxe ligger på Götgatan 18 i centrala Kristianstad och erbjuder klippning, skäggvård, styling och ansiktsbehandling. Boka via Bokadirekt eller Heygoldie, eller ring <a href="tel:+46729304898">072-930 48 98</a>.</p>
           <div class="footer__inner">
             <div class="footer__copy">
               © <span id="year"></span> <span id="footerBrand">Rodeluxe</span>
-              &nbsp;·&nbsp; <a href="/integritetspolicy" class="footer__legal">Integritetspolicy</a>
+              &nbsp;·&nbsp; <a href="./integritetspolicy.html" class="footer__legal">Integritetspolicy</a>
               &nbsp;·&nbsp; Developed by <a href="https://github.com/omar1u7777" target="_blank" rel="noopener noreferrer" class="footer__dev">Omar Alhaek</a>
             </div>
             <div class="footer__socials">
@@ -1047,6 +1045,6 @@
       </div>
     </div>
 
-    <script type="module" src="./main.js?v=20261220-105"></script>
+    <script type="module" src="./main.js?v=20261221-preview1"></script>
   </body>
 </html>

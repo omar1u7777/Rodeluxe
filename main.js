@@ -1,11 +1,11 @@
-import { ABOUT_TEXT, BOOKING_URL, BRAND, CONTACT, GALLERY_IMAGES, SERVICES } from "./content.js?v=20261220-60";
+import { ABOUT_TEXT, BOOKING_URL, BRAND, CONTACT, GALLERY_IMAGES, SERVICES } from "./content.js?v=20261221-preview1";
 
 /* ─── Feature flags ─────────────────────────────────── */
 const PREFERS_REDUCED_MOTION = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false;
 const IS_COARSE_POINTER = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
 const CAN_HOVER = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches ?? false;
-const ENABLE_HERO_3D = true;
-const ENABLE_PARALLAX = true;
+const ENABLE_HERO_3D = !PREFERS_REDUCED_MOTION;
+const ENABLE_PARALLAX = !PREFERS_REDUCED_MOTION;
 
 /* ─── Utility ───────────────────────────────────────── */
 function formatNumberSv(v) { return new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 }).format(v); }
@@ -23,33 +23,13 @@ function formatTelLink(raw) {
 function initPreloader() {
   const el = document.getElementById("preloader");
   const bar = document.getElementById("preloaderProgress");
+  document.querySelector(".hero__content")?.classList.add("is-visible");
   if (!el) return;
-  document.body.style.overflow = "hidden";
-
-  let p = 0;
-  const tick = setInterval(() => {
-    p += Math.random() * 18 + 4;
-    if (p >= 100) {
-      p = 100;
-      clearInterval(tick);
-      setTimeout(() => {
-        el.classList.add("hidden");
-        document.body.style.overflow = "";
-        setTimeout(() => {
-          const hero = document.querySelector(".hero__content");
-          if (hero) hero.classList.add("is-visible");
-        }, 200);
-      }, 350);
-    }
-    if (bar) bar.style.width = p + "%";
-  }, 90);
-
-  setTimeout(() => {
-    if (!el.classList.contains("hidden")) {
-      el.classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-  }, 4000);
+  if (bar) bar.style.width = "100%";
+  const hide = () => { el.classList.add("hidden"); el.setAttribute("aria-hidden", "true"); };
+  if (PREFERS_REDUCED_MOTION) { hide(); return; }
+  window.setTimeout(hide, 450);
+  window.setTimeout(() => el.remove(), 1200);
 }
 
 /* ─── Custom Cursor ─────────────────────────────────── */
@@ -259,7 +239,7 @@ function hydrateStaticText() {
 function setHeroBackground() {
   const bg = document.getElementById("heroBg");
   if (!bg) return;
-  const hero = GALLERY_IMAGES.find(x => x.src.includes("ad6f70b9")) || GALLERY_IMAGES[0];
+  const hero = GALLERY_IMAGES.find(x => x.src.includes("nojd-kund")) || GALLERY_IMAGES[0];
   bg.style.backgroundImage = `url('${hero.src}')`;
 }
 
@@ -301,9 +281,9 @@ function renderServices() {
             </div>
           </div>
           ${svc.description ? `<p class="service-card__desc">${svc.description}</p>` : ""}
-          <div class="service-card__actions">
-            <a class="btn btn--ghost" href="${svc.bookingUrl ?? BOOKING_URL}" target="_blank" rel="noopener noreferrer">Boka</a>
-          </div>
+          ${svc.bookingUrl ? `<div class="service-card__actions">
+            <a class="btn btn--ghost" href="${svc.bookingUrl}" target="_blank" rel="noopener noreferrer" aria-label="Boka ${svc.name} hos Rodeluxe">Boka</a>
+          </div>` : ""}
         </div>
       `;
       grid.appendChild(card);
@@ -319,6 +299,7 @@ function renderServices() {
 /* ─── Gallery + Lightbox data ───────────────────────── */
 let _lightboxImages = [];
 let _lightboxIndex  = 0;
+let _lightboxReturnFocus = null;
 
 function renderGallery() {
   const root = document.getElementById("galleryGrid");
@@ -331,19 +312,29 @@ function renderGallery() {
 
   const allImages = [...GALLERY_IMAGES, ...GALLERY_IMAGES];
   allImages.forEach((img, i) => {
+    const isDuplicate = i >= GALLERY_IMAGES.length;
     const figure = document.createElement("figure");
     figure.className = i === 0 ? "gallery-item gallery-item--3d" : "gallery-item";
-    figure.setAttribute("role", "button");
-    figure.setAttribute("tabindex", "0");
-    figure.setAttribute("aria-label", `Öppna ${img.alt}`);
+    if (isDuplicate) {
+      figure.setAttribute("aria-hidden", "true");
+      figure.setAttribute("tabindex", "-1");
+    } else {
+      figure.setAttribute("role", "button");
+      figure.setAttribute("tabindex", "0");
+      figure.setAttribute("aria-label", `Förstora bild: ${img.alt}`);
+    }
     figure.innerHTML = `
-      <img src="${img.src}" alt="${img.alt}" width="320" height="240" loading="lazy" decoding="async" />
+      <img src="${img.src}" alt="${isDuplicate ? "" : img.alt}" width="320" height="240" loading="lazy" decoding="async" />
       <div class="gallery-item__open">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         Förstora
       </div>
     `;
     const realIdx = i % GALLERY_IMAGES.length;
+    const pic = figure.querySelector("img");
+    pic?.addEventListener("error", () => {
+      if (!pic.src.includes("nojd-kund")) pic.src = "./nojd-kund.webp?v=1";
+    }, { once: true });
     figure.addEventListener("click", () => openLightbox(realIdx));
     figure.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(realIdx); }
@@ -360,26 +351,35 @@ function openLightbox(idx) {
   const lb       = document.getElementById("lightbox");
   const bd       = document.getElementById("lightboxBackdrop");
   const img      = document.getElementById("lightboxImg");
+  const caption  = document.getElementById("lightboxCaption");
   const counter  = document.getElementById("lightboxCounter");
-  if (!lb || !bd) return;
+  if (!lb || !bd || !img) return;
+  if (!lb.classList.contains("is-open")) _lightboxReturnFocus = document.activeElement;
 
   const d = _lightboxImages[_lightboxIndex];
+  img.onerror = () => { img.onerror = null; img.src = "./nojd-kund.webp?v=1"; };
   img.src = d.src;
   img.alt = d.alt;
+  if (caption) caption.textContent = d.alt;
   if (counter) counter.textContent = `${_lightboxIndex + 1} / ${_lightboxImages.length}`;
 
-  lb.classList.add("is-open");
-  bd.classList.add("is-open");
+  lb.hidden = false;
+  bd.hidden = false;
+  requestAnimationFrame(() => { lb.classList.add("is-open"); bd.classList.add("is-open"); });
   document.body.style.overflow = "hidden";
-
-  const close = document.getElementById("lightboxClose");
-  if (close) close.focus();
+  document.getElementById("lightboxClose")?.focus();
 }
 
 function closeLightbox() {
-  document.getElementById("lightbox")?.classList.remove("is-open");
-  document.getElementById("lightboxBackdrop")?.classList.remove("is-open");
+  const lb = document.getElementById("lightbox");
+  const bd = document.getElementById("lightboxBackdrop");
+  lb?.classList.remove("is-open");
+  bd?.classList.remove("is-open");
+  if (lb) lb.hidden = true;
+  if (bd) bd.hidden = true;
   document.body.style.overflow = "";
+  if (_lightboxReturnFocus instanceof HTMLElement) _lightboxReturnFocus.focus();
+  _lightboxReturnFocus = null;
 }
 
 function lightboxNext() {
@@ -404,6 +404,13 @@ function setupLightbox() {
     if (e.key === "Escape")     closeLightbox();
     if (e.key === "ArrowRight") lightboxNext();
     if (e.key === "ArrowLeft")  lightboxPrev();
+    if (e.key === "Tab") {
+      const focusable = [...lb.querySelectorAll("button")];
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
 }
 
@@ -420,6 +427,12 @@ function renderContact() {
   if (phone instanceof HTMLAnchorElement) {
     phone.textContent = CONTACT.phone.display;
     phone.href = formatTelLink(CONTACT.phone.raw);
+  }
+
+  const email = document.getElementById("contactEmail");
+  if (email instanceof HTMLAnchorElement && CONTACT.email) {
+    email.textContent = CONTACT.email;
+    email.href = `mailto:${CONTACT.email}`;
   }
 
   const ig = document.getElementById("contactInstagram");
@@ -450,9 +463,16 @@ function renderContact() {
   if (note) note.textContent = CONTACT.hoursNote;
 
   const map = document.getElementById("mapEmbed");
-  if (map instanceof HTMLIFrameElement) {
-    map.src   = CONTACT.mapEmbedUrl;
-    map.title = `Karta – ${BRAND.name}`;
+  const loadMap = document.getElementById("loadMap");
+  const placeholder = document.getElementById("mapPlaceholder");
+  if (map instanceof HTMLIFrameElement && loadMap) {
+    loadMap.addEventListener("click", () => {
+      map.src = CONTACT.mapEmbedUrl;
+      map.title = `Karta till ${BRAND.name}, ${CONTACT.address.street} i ${CONTACT.address.city}`;
+      map.hidden = false;
+      if (placeholder) placeholder.hidden = true;
+      map.focus();
+    }, { once: true });
   }
 }
 
@@ -677,6 +697,7 @@ function setupHeroParticles() {
 
 /* ─── Accessibility skip link ───────────────────────── */
 function setupAccessibility() {
+  if (document.querySelector(".skip-link")) return;
   const skip = document.createElement("a");
   skip.href = "#main";
   skip.className = "skip-link";
@@ -1093,12 +1114,15 @@ function initDarkMode() {
   if (!btn) return;
 
   const saved = localStorage.getItem("redelux-theme");
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
+  const initial = saved === "light" || saved === "dark" ? saved : "dark";
+  document.documentElement.setAttribute("data-theme", initial);
+  btn.setAttribute("aria-pressed", String(initial === "dark"));
 
   btn.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme");
     const next    = current === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
+    btn.setAttribute("aria-pressed", String(next === "dark"));
     localStorage.setItem("redelux-theme", next);
   });
 }
@@ -1288,7 +1312,7 @@ async function hydrateGoogleReviews() {
 
   let data;
   try {
-    const res = await fetch("/api/reviews", { headers: { Accept: "application/json" } });
+    const res = await fetch("./api/reviews", { headers: { Accept: "application/json" } });
     if (!res.ok) return;
     data = await res.json();
   } catch {
